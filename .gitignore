@@ -81,6 +81,16 @@ tmp/
 temp/
 *.tmp
 
+# Generated app outputs
+app/static/generated/
+!app/static/generated/heatmaps/.gitkeep
+!app/static/generated/uploads/.gitkeep
+
+# Research exports and local data dumps
+_extracted_papers/
+cop/
+visualizations/
+
 # Kaggle
 .kaggle/
 

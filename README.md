@@ -38,7 +38,7 @@ Smart Agri Assistant is a research-driven Flask application for Indian agricultu
 
 ```bash
 git clone https://github.com/SwapnilDamale/Smart-agri-assistant.git
-cd Smart_Agri_Assistant-main
+cd Smart-agri-assistant
 ```
 
 2. Create and activate a Python virtual environment:
