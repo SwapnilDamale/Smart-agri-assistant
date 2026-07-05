@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+flask
+joblib
+tensorflow
+opencv-python
+Pillow
+requests
+python-dotenv
+waitress; platform_system == 'Windows'
+gunicorn; platform_system != 'Windows'
