@@ -16,7 +16,7 @@ Smart Agri Assistant is a research-driven Flask application for Indian agricultu
 - Flask
 - Scikit-learn, XGBoost, TensorFlow / Keras
 - Pandas, NumPy
-- SHAP / LIME (explainability)
+- GradCam
 - HTML, CSS, JavaScript
 
 ## Repository structure
@@ -81,3 +81,4 @@ The app starts on `http://127.0.0.1:5000/` by default.
 ## License
 
 MIT License
+"# CropSense-AI" 
