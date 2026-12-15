@@ -1,0 +1,236 @@
+{
+  "apple|apple scab": {
+    "treatment": "Prune and destroy fallen scabbed leaves to cut overwintering spores, then apply Captan (2 g/L) or Mancozeb (2.5 g/L) at green-tip through petal fall at 7-10 day intervals.",
+    "organic_option": "Wettable Sulfur (3 g/L) or Potassium Bicarbonate spray before rain events.",
+    "tips": [
+      "Rake and compost/burn fallen apple leaves after harvest to stop spring ascospore release.",
+      "Open the tree canopy by winter pruning so morning dew dries within 2 hours.",
+      "Avoid spraying Captan within 14 days of oil sprays to prevent leaf burn."
+    ]
+  },
+  "apple|black rot": {
+    "treatment": "Prune out dead cankers and mummified fruit at least 15 cm below visible lesions, then protect foliage with Captan + Thiophanate-methyl or Mancozeb (2.5 g/L).",
+    "organic_option": "Copper hydroxide (2 g/L) during dormant-to-early-bloom stages.",
+    "tips": [
+      "Remove mummified apples hanging on branches; they are the primary source of Black Rot inoculum.",
+      "Disinfect pruning shears with 70% alcohol between cuts on cankered limbs.",
+      "Maintain balanced calcium and potassium nutrition to strengthen fruit skin."
+    ]
+  },
+  "apple|cedar apple rust": {
+    "treatment": "Apply a systemic triazole fungicide such as Myclobutanil (0.5 g/L) or Mancozeb (2.5 g/L) from pink-bud stage through 3 weeks after petal fall.",
+    "organic_option": "Wettable Sulfur (3 g/L) every 7 days during spring spore release.",
+    "tips": [
+      "Check within 500 m for juniper/cedar trees carrying orange gelatinous galls and prune them in late winter.",
+      "Rust spots on apple leaves do not spread leaf-to-leaf; focus sprays on spring protection.",
+      "Consider rust-resistant apple cultivars when replacing trees."
+    ]
+  },
+  "cherry|powdery mildew": {
+    "treatment": "Prune vigorous water sprouts that trap humidity and apply Wettable Sulfur (2.5 g/L) or Myclobutanil/Tebuconazole at shuck-split and 10-14 day intervals.",
+    "organic_option": "Neem oil (3 mL/L) or Potassium Bicarbonate (5 g/L) applied in cool evening hours.",
+    "tips": [
+      "Avoid excessive nitrogen fertilizer, which produces tender shoots highly susceptible to Cherry Powdery Mildew.",
+      "Irrigate at the root zone in the morning rather than overhead.",
+      "Scout the undersides of young terminal leaves first—white patches appear there before upper surfaces."
+    ]
+  },
+  "corn|cercospora leaf spot gray leaf spot": {
+    "treatment": "Apply a strobilurin + triazole fungicide (Azoxystrobin + Propiconazole or Pyraclostrobin, 1 mL/L) at tasseling (VT) if lesions reach the third leaf below the ear.",
+    "organic_option": "Foliar Trichoderma viride or Bacillus subtilis bio-fungicide early in lesion development.",
+    "tips": [
+      "Rotate corn with soybeans or pulses for 1-2 seasons; Gray Leaf Spot survives on surface corn residue.",
+      "Incorporate or shred heavily infected stalks after harvest to speed residue breakdown.",
+      "Ensure adequate potassium to reduce late-season stalk lodging triggered by leaf loss."
+    ]
+  },
+  "corn|common rust": {
+    "treatment": "For sweet corn or susceptible hybrids with pustules on upper leaves before silking, apply Azoxystrobin (1 mL/L) or Mancozeb (2.5 g/L) at 10-day intervals.",
+    "organic_option": "Sulfur dust or Neem oil (3 mL/L) for small-scale sweet corn plots.",
+    "tips": [
+      "Common Rust favors cool (16-23 C) humid nights; field corn rarely needs spraying after silking.",
+      "Plant rust-tolerant maize hybrids next season if rust arrives early.",
+      "Scout both upper and lower leaf surfaces—brick-red pustules rupture the epidermis."
+    ]
+  },
+  "corn|northern leaf blight": {
+    "treatment": "If cigar-shaped lesions appear on or near the ear leaf before/at silking, spray Azoxystrobin + Difenoconazole or Propiconazole (1 mL/L) immediately.",
+    "organic_option": "Copper oxychloride (2.5 g/L) or Bacillus-based bio-fungicide at early onset.",
+    "tips": [
+      "Bury or rotate infected corn stover—Northern Leaf Blight overwinters on crop debris.",
+      "Avoid dense planting populations that keep the lower canopy wet after dew.",
+      "Select hybrids carrying Ht resistance genes for future plantings."
+    ]
+  },
+  "grape|black rot": {
+    "treatment": "Remove mummified berries and infected tendrils, then spray Mancozeb (2.5 g/L) or Azoxystrobin/Myclobutanil from 10 cm shoot growth until veraison.",
+    "organic_option": "Copper hydroxide (2 g/L) + Wettable Sulfur (2 g/L) rotated carefully (avoid sulfur on sensitive varieties).",
+    "tips": [
+      "Clear all shriveled black mummies from the trellis—even a few can re-infect the entire vine.",
+      "Tuck and leaf-pull around grape clusters to boost sunlight and wind drying.",
+      "Time sprays right before forecasted rain, as spores infect within 6-9 hours of wetness."
+    ]
+  },
+  "grape|esca black measles": {
+    "treatment": "There is no curative foliar spray for Esca; prune out dead cordons/trunks below discolored wood during dry weather and seal large wounds with Trichoderma paste or Bordeaux paint.",
+    "organic_option": "Apply Trichoderma atroviride wound protectant immediately after every pruning cut.",
+    "tips": [
+      "Never prune grapevines during wet or rainy weather when Esca fungi spores are airborne.",
+      "Mark symptomatic vines now and perform trunk renewal (retraining a healthy basal sucker) in winter.",
+      "Avoid water stress during berry ripening, which triggers sudden vine apoplexy."
+    ]
+  },
+  "grape|leaf blight isariopsis leaf spot": {
+    "treatment": "Remove heavily spotted basal leaves and apply Copper Oxychloride (2.5 g/L) or Carbendazim + Mancozeb (2 g/L) at 10-14 day intervals.",
+    "organic_option": "Bordeaux mixture (1%) or Copper hydroxide (2 g/L) after heavy rains.",
+    "tips": [
+      "Collect and destroy fallen grape leaves at dormancy to reduce inoculum.",
+      "Train vines on an open trellis and avoid excessive canopy shading.",
+      "Avoid overhead sprinkler irrigation during humid late-season weather."
+    ]
+  },
+  "orange|haunglongbing citrus greening": {
+    "treatment": "HLB has no chemical cure: immediately control Asian Citrus Psyllid vectors with Imidacloprid (0.5 mL/L) or Thiamethoxam, and remove severely declined trees to protect healthy blocks.",
+    "organic_option": "Horticultural mineral oil (10 mL/L) + Neem oil (3 mL/L) to suppress psyllid nymphs on new flush.",
+    "tips": [
+      "Protect every new flush cycle against psyllids—young shoots are where transmission occurs.",
+      "Supplement mildly affected trees with foliar Zinc, Boron, and Iron to slow canopy decline.",
+      "Always source certified disease-free budwood from screenhouse nurseries."
+    ]
+  },
+  "peach|bacterial spot": {
+    "treatment": "Apply Copper hydroxide (1.5-2 g/L, low-rate in-season to avoid phytotoxicity) or Oxytetracycline where permitted, starting at petal fall during wet, windy periods.",
+    "organic_option": "Low-rate Copper soap or Bacillus amyloliquefaciens bio-bactericide.",
+    "tips": [
+      "Avoid working in peach orchards when foliage is wet; wind-driven rain spreads Xanthomonas rapidly.",
+      "Plant windbreaks on exposed orchard edges to reduce sand/wind abrasion that lets bacteria enter.",
+      "Avoid excess nitrogen, which delays leaf hardening and worsens Bacterial Spot."
+    ]
+  },
+  "pepper|bacterial spot": {
+    "treatment": "Remove severely spotted lower leaves, stop overhead watering, and spray Copper Hydroxide (2 g/L) tank-mixed with Mancozeb (2 g/L) every 7-10 days.",
+    "organic_option": "Copper octanoate (2 mL/L) + Bacillus subtilis applied early morning.",
+    "tips": [
+      "Sanitize stakes, cages, and hands after handling infected bell pepper plants.",
+      "Use hot-water-treated or certified pathogen-free pepper seed next season.",
+      "Rotate peppers away from tomatoes and eggplants for at least 2-3 years."
+    ]
+  },
+  "potato|early blight": {
+    "treatment": "Remove lower yellowing leaves and apply Chlorothalonil (2 g/L), Mancozeb (2.5 g/L), or Azoxystrobin (1 mL/L) every 7-10 days, rotating modes of action.",
+    "organic_option": "Copper hydroxide (2 g/L) or Neem + Trichoderma foliar spray.",
+    "tips": [
+      "Maintain adequate nitrogen and potassium—Early Blight attacks stressed, aging potato foliage first.",
+      "Irrigate in the morning so leaves dry quickly before nightfall.",
+      "Kill vines 10-14 days before harvest so skin sets and tubers aren't infected at digging."
+    ]
+  },
+  "potato|late blight": {
+    "treatment": "Late Blight spreads explosively: immediately spray a systemic + contact fungicide such as Metalaxyl-M + Mancozeb (2.5 g/L) or Cymoxanil + Mancozeb every 5-7 days in cool, wet weather.",
+    "organic_option": "Copper oxychloride (3 g/L) applied preventively before rain; destroy heavily blighted tops.",
+    "tips": [
+      "Destroy cull potato piles and volunteer plants—they harbor Late Blight between seasons.",
+      "Hill soil well over tubers to prevent spores washing down from leaves into potatoes.",
+      "Never harvest wet fields with active Late Blight lesions, or tubers will rot in storage."
+    ]
+  },
+  "squash|powdery mildew": {
+    "treatment": "Remove oldest heavily frosted leaves and spray Wettable Sulfur (2.5 g/L), Potassium Bicarbonate (5 g/L), or Myclobutanil/Azoxystrobin every 7-10 days.",
+    "organic_option": "Neem oil (3 mL/L) or diluted milk/baking-soda-bicarbonate spray in early morning.",
+    "tips": [
+      "Water squash at the soil line rather than wetting leaves, and space vines for airflow.",
+      "Do not apply sulfur when daytime temperatures exceed 32 C, as it can scorch cucurbit leaves.",
+      "Plant powdery-mildew-resistant squash varieties for late-season crops."
+    ]
+  },
+  "strawberry|leaf scorch": {
+    "treatment": "Remove scorched older leaves after harvest or during dry weather and apply Captan (2 g/L) or Azoxystrobin/Pyraclostrobin at 10-14 day intervals during wet periods.",
+    "organic_option": "Copper hydroxide (1.5 g/L) or Neem oil (3 mL/L) before fruiting.",
+    "tips": [
+      "Switch from overhead sprinklers to drip irrigation to keep strawberry crowns and leaves dry.",
+      "Renovate beds after harvest and remove old leaf debris where fungi overwinter.",
+      "Avoid planting strawberries in poorly drained, compacted beds."
+    ]
+  },
+  "tomato|bacterial spot": {
+    "treatment": "Prune infected lower leaves during dry weather and spray Copper Hydroxide (2 g/L) + Mancozeb (2 g/L) every 7 days; avoid touching wet plants.",
+    "organic_option": "Copper soap (2 mL/L) or Bacillus subtilis bio-bactericide.",
+    "tips": [
+      "Stake and mulch tomatoes to stop soil-splash from hitting lower leaves.",
+      "Disinfect pruning tools with 10% bleach or 70% alcohol between plants.",
+      "Rotate out of Solanaceae (tomato, pepper, potato, brinjal) for 3 years."
+    ]
+  },
+  "tomato|early blight": {
+    "treatment": "Prune bottom leaves up to 30 cm from soil, mulch the base, and spray Mancozeb (2.5 g/L) or Azoxystrobin/Chlorothalonil every 7-10 days.",
+    "organic_option": "Copper hydroxide (2 g/L) or Trichoderma viride foliar spray.",
+    "tips": [
+      "Concentric 'target-ring' spots start on the oldest bottom leaves—remove them early before fruit set.",
+      "Mulch with straw or plastic to block soil-borne Alternaria spores during watering.",
+      "Keep plants well-fed with potassium and calcium to slow lesion expansion."
+    ]
+  },
+  "tomato|late blight": {
+    "treatment": "Act fast: remove infected stems/leaves into a sealed bag and spray Cymoxanil + Mancozeb (2.5 g/L) or Metalaxyl-M + Mancozeb every 5-7 days during cool, humid weather.",
+    "organic_option": "Copper oxychloride (2.5 g/L) preventively before rain; pull and bag severely blighted plants.",
+    "tips": [
+      "Do not compost Late Blight tomato debris—bag and dispose away from the garden/field.",
+      "Inspect stem lesions and undersides of leaves for white fuzzy growth in early morning.",
+      "Ensure wide spacing and drip irrigation only."
+    ]
+  },
+  "tomato|leaf mold": {
+    "treatment": "Lower greenhouse/canopy humidity below 85% by venting and pruning suckers, then apply Chlorothalonil (2 g/L) or Difenoconazole/Azoxystrobin.",
+    "organic_option": "Copper-based spray or Potassium Bicarbonate (5 g/L) targeting leaf undersides.",
+    "tips": [
+      "Tomato Leaf Mold thrives in still, humid polyhouses—run fans or roll up side curtains early.",
+      "Look for olive-green velvety mold on the undersides directly beneath yellow upper-leaf patches.",
+      "Sanitize greenhouse stakes and structures with disinfectant between crops."
+    ]
+  },
+  "tomato|septoria leaf spot": {
+    "treatment": "Strip infected lower leaves, mulch soil, and apply Chlorothalonil (2 g/L) or Mancozeb (2.5 g/L) every 7-10 days.",
+    "organic_option": "Copper octanoate (2 mL/L) or Potassium Bicarbonate every 7 days.",
+    "tips": [
+      "Septoria spreads upward via rain/irrigation splash—always water at the base, never overhead.",
+      "Control nightshade weeds around field borders, as they host Septoria.",
+      "Remove all tomato vines at season end instead of tilling them in."
+    ]
+  },
+  "tomato|spider mites two spotted spider mite": {
+    "treatment": "Spray the undersides of leaves with Abamectin (0.5 mL/L) or Spiromesifen (0.8 mL/L), or wash mites off with strong water jets in mild cases.",
+    "organic_option": "Neem oil (3-5 mL/L) or insecticidal soap sprayed thoroughly on leaf undersides every 5 days.",
+    "tips": [
+      "Spider mites explode in hot, dry, dusty conditions—keep plants well-watered and reduce field dust.",
+      "Check leaf undersides with a hand lens for fine webbing and tiny moving dots.",
+      "Avoid broad-spectrum pyrethroids, which kill predatory mites and worsen outbreaks."
+    ]
+  },
+  "tomato|target spot": {
+    "treatment": "Improve canopy airflow by pruning lower suckers and apply Azoxystrobin (1 mL/L) or Chlorothalonil/Mancozeb (2 g/L) at 7-10 day intervals.",
+    "organic_option": "Copper hydroxide (2 g/L) + Bacillus subtilis rotation.",
+    "tips": [
+      "Target Spot causes dark ringed lesions on both leaves and fruit—scout shaded inner canopy leaves.",
+      "Avoid over-fertilizing with nitrogen, which creates overly dense foliage.",
+      "Rotate with non-solanaceous crops and remove post-harvest plant debris."
+    ]
+  },
+  "tomato|tomato yellow leaf curl virus": {
+    "treatment": "No spray cures TYLCV: immediately rogue and bag infected plants, and control whitefly vectors using Imidacloprid (0.5 mL/L) or Thiamethoxam + yellow sticky traps.",
+    "organic_option": "Neem oil (3 mL/L) + yellow sticky traps (15-20/acre) to suppress whiteflies.",
+    "tips": [
+      "Install 40-mesh insect-proof netting in nurseries to raise virus-free tomato seedlings.",
+      "Reflective silver mulch around young plants repels incoming whiteflies.",
+      "Plant TYLCV-resistant tomato hybrids for the next cycle."
+    ]
+  },
+  "tomato|tomato mosaic virus": {
+    "treatment": "No chemical cure exists: carefully uproot and destroy infected plants without brushing healthy ones, and wash hands/tools with 10% skim milk or trisodium phosphate.",
+    "organic_option": "Remove infected plants immediately and sanitize all tools with diluted milk or 10% bleach.",
+    "tips": [
+      "Tobacco Mosaic/Tomato Mosaic spreads mechanically on hands, clothes, and pruning shears—smokers should wash hands with soap before handling plants.",
+      "Use certified virus-free seed or treat seed with 10% trisodium phosphate.",
+      "Avoid planting tomatoes in soil with undecomposed infected tomato roots."
+    ]
+  }
+}

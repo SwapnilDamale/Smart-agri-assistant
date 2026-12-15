@@ -1,6 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from functools import lru_cache
+import json
+from pathlib import Path
+import re
 from typing import Dict, Iterable, List
 
 
@@ -52,7 +56,29 @@ def build_metadata_payload(class_names: Iterable[str]) -> Dict:
     }
 
 
-def suggest_treatment(disease_name: str, crop_name: str | None = None) -> str:
+TREATMENTS_PATH = Path(__file__).resolve().parent.parent / "data" / "disease_treatments.json"
+
+
+def _normalize_key_part(text: str | None) -> str:
+    if not text:
+        return ""
+    cleaned = re.sub(r"\([^)]*\)", " ", text.lower())
+    cleaned = cleaned.replace("pepper, bell", "pepper").replace("pepper,_bell", "pepper")
+    cleaned = re.sub(r"[^a-z0-9]+", " ", cleaned).strip()
+    return cleaned
+
+
+@lru_cache(maxsize=1)
+def _load_treatment_kb() -> dict[str, dict]:
+    if not TREATMENTS_PATH.exists():
+        return {}
+    try:
+        return json.loads(TREATMENTS_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _fallback_treatment(disease_name: str, crop_name: str | None = None) -> str:
     disease = disease_name.lower().strip()
 
     if disease == "healthy":
@@ -106,3 +132,89 @@ def suggest_treatment(disease_name: str, crop_name: str | None = None) -> str:
         f"Apply integrated disease management{crop_hint}: remove infected tissue, "
         "improve field hygiene, and confirm the treatment with a local agronomist or KVK."
     )
+
+
+def get_disease_guidance(
+    disease_name: str,
+    crop_name: str | None = None,
+    severity_pct: float | None = None,
+) -> dict:
+    """Return crop- and disease-personalized treatment, organic option, and field tips."""
+    norm_disease = _normalize_key_part(disease_name)
+    norm_crop = _normalize_key_part(crop_name)
+
+    if norm_disease == "healthy":
+        crop_label = crop_name or "this crop"
+        return {
+            "treatment": (
+                f"{crop_label} leaf appears healthy. Continue weekly scouting, keep irrigation "
+                "balanced at the root zone, and maintain preventive nutrition."
+            ),
+            "organic_option": None,
+            "tips": [
+                f"Scout {crop_label} undersides and lower leaves weekly for early spots or pests.",
+                "Water at the base in the morning so foliage dries quickly.",
+            ],
+            "severity_band": "healthy",
+        }
+
+    kb = _load_treatment_kb()
+    entry = None
+    if norm_crop and norm_disease:
+        entry = kb.get(f"{norm_crop}|{norm_disease}")
+    if entry is None and norm_disease:
+        # Match by disease suffix if crop name wasn't provided or varied slightly
+        for key, val in kb.items():
+            _, key_disease = key.split("|", 1)
+            if key_disease == norm_disease and (not norm_crop or norm_crop in key):
+                entry = val
+                break
+
+    if entry:
+        treatment = entry["treatment"]
+        organic_option = entry.get("organic_option")
+        tips = list(entry.get("tips", []))
+    else:
+        treatment = _fallback_treatment(disease_name, crop_name)
+        organic_option = None
+        tips = []
+
+    severity_band = None
+    if severity_pct is not None:
+        if severity_pct < 15.0:
+            severity_band = "mild"
+            prefix = f"Early-stage spot pressure (~{severity_pct:.0f}% leaf area): "
+            if organic_option:
+                treatment = f"{prefix}{treatment} Organic option: {organic_option}"
+            else:
+                treatment = f"{prefix}{treatment}"
+        elif severity_pct <= 40.0:
+            severity_band = "moderate"
+            treatment = f"Moderate infection (~{severity_pct:.0f}% leaf area): {treatment}"
+        else:
+            severity_band = "severe"
+            treatment = (
+                f"High infection pressure (~{severity_pct:.0f}% leaf area): isolate/remove "
+                f"heavily affected foliage immediately. {treatment}"
+            )
+    elif organic_option:
+        treatment = f"{treatment} Organic option: {organic_option}"
+
+    return {
+        "treatment": treatment,
+        "organic_option": organic_option,
+        "tips": tips,
+        "severity_band": severity_band,
+    }
+
+
+def suggest_treatment(
+    disease_name: str,
+    crop_name: str | None = None,
+    severity_pct: float | None = None,
+) -> str:
+    return get_disease_guidance(
+        disease_name=disease_name,
+        crop_name=crop_name,
+        severity_pct=severity_pct,
+    )["treatment"]
