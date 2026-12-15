@@ -273,19 +273,20 @@ def save_preview_image(image: Image.Image, filename_hint: str) -> str:
     return url_for("static", filename=f"generated/uploads/{filename}")
 
 
-def save_heatmap_image(image: Image.Image, filename_hint: str) -> str:
+def save_heatmap_image(image: Image.Image, filename_hint: str) -> tuple[str, float]:
     predictor = get_hybrid_predictor()
     make_gradcam_heatmap, save_gradcam_overlay = get_gradcam_tools()
 
     ensure_generated_dirs()
     image_batch, image_rgb = predictor.prepare_image(image)
     heatmap = make_gradcam_heatmap(predictor.model, image_batch)
+    severity_pct = round(float((heatmap > 0.35).mean() * 100.0), 1)
 
     stem = secure_filename(Path(filename_hint).stem) or "leaf"
     filename = f"{stem}_{uuid.uuid4().hex[:12]}_gradcam.jpg"
     destination = HEATMAPS_DIR / filename
     save_gradcam_overlay(image_rgb=image_rgb, heatmap=heatmap, output_path=destination)
-    return url_for("static", filename=f"generated/heatmaps/{filename}")
+    return url_for("static", filename=f"generated/heatmaps/{filename}"), severity_pct
 
 
 def serialize_crop_predictions(predictions: list[tuple[str, float]]) -> list[Dict[str, Any]]:
@@ -299,24 +300,42 @@ def serialize_crop_predictions(predictions: list[tuple[str, float]]) -> list[Dic
     ]
 
 
-def build_field_tips(result: Dict[str, Any], humidity: float | None = None, rainfall: float | None = None) -> list[str]:
-    disease_name = str(result.get("disease_name", "Unknown"))
-    is_healthy = bool(result.get("is_healthy", False))
-    tips = []
+def build_field_tips(
+    result: Dict[str, Any],
+    humidity: float | None = None,
+    rainfall: float | None = None,
+    severity_pct: float | None = None,
+) -> list[str]:
+    from src.disease_taxonomy import get_disease_guidance
 
-    if is_healthy:
+    disease_name = str(result.get("disease_name", "Unknown"))
+    crop_name = result.get("crop_name")
+    is_healthy = bool(result.get("is_healthy", False))
+    guidance = get_disease_guidance(
+        disease_name=disease_name,
+        crop_name=str(crop_name) if crop_name else None,
+        severity_pct=severity_pct,
+    )
+    tips: list[str] = []
+
+    if guidance.get("tips"):
+        tips.extend(guidance["tips"][:2])
+    elif is_healthy:
         tips.append("The leaf looks healthy, but continue weekly scouting to catch symptoms early.")
     else:
         tips.append(f"Isolate heavily affected leaves and monitor nearby plants for {disease_name} spread.")
+
+    if not is_healthy and severity_pct is not None:
+        tips.append(f"Estimated affected leaf area from Grad-CAM: ~{severity_pct:.0f}%.")
 
     if result.get("review_required"):
         tips.append(str(result.get("review_reason") or "This prediction needs manual review before treatment action."))
 
     if humidity is not None and humidity >= 80:
-        tips.append("High humidity can accelerate fungal disease pressure, so improve spacing and airflow if possible.")
+        tips.append("High humidity (>=80%) accelerates fungal spread—improve spacing and avoid evening irrigation.")
 
     if rainfall is not None and rainfall > 0:
-        tips.append("Recent rainfall increases leaf wetness. Avoid overhead irrigation until the canopy dries out.")
+        tips.append("Recent rainfall increases leaf wetness; delay foliar sprays until leaves dry and rain passes.")
 
     fertilizer_note = result.get("fertilizer_recommendation")
     if fertilizer_note:
@@ -533,7 +552,7 @@ def predict_disease():
         predictor = get_hybrid_predictor()
         result = predictor.predict_from_image(image, provided_crop=provided_crop)
         preview_url = save_preview_image(image, filename)
-        heatmap_url = save_heatmap_image(image, filename)
+        heatmap_url, severity_pct = save_heatmap_image(image, filename)
     except ValueError as exc:
         return json_error(str(exc), status=400)
     except RuntimeError as exc:
@@ -541,9 +560,17 @@ def predict_disease():
     except Exception as exc:
         return json_error(f"Disease prediction failed: {exc}", status=500)
 
+    from src.disease_taxonomy import suggest_treatment
+
     result["preview_url"] = preview_url
     result["heatmap_url"] = heatmap_url
-    result["tips"] = build_field_tips(result)
+    result["severity_pct"] = severity_pct
+    result["suggested_treatment"] = suggest_treatment(
+        str(result.get("disease_name", "")),
+        crop_name=result.get("crop_name"),
+        severity_pct=None if result.get("is_healthy") else severity_pct,
+    )
+    result["tips"] = build_field_tips(result, severity_pct=severity_pct)
     return jsonify(result)
 
 
@@ -568,14 +595,22 @@ def hybrid_predict():
             crop_features=features,
             provided_crop=provided_crop,
         )
+        preview_url = save_preview_image(image, filename)
+        heatmap_url, severity_pct = save_heatmap_image(image, filename)
+        from src.disease_taxonomy import suggest_treatment
+
+        disease_result["severity_pct"] = severity_pct
+        disease_result["suggested_treatment"] = suggest_treatment(
+            str(disease_result.get("disease_name", "")),
+            crop_name=disease_result.get("crop_name"),
+            severity_pct=None if disease_result.get("is_healthy") else severity_pct,
+        )
         disease_result["tips"] = build_field_tips(
             disease_result,
             humidity=features.get("humidity"),
             rainfall=features.get("rainfall"),
+            severity_pct=severity_pct,
         )
-        
-        preview_url = save_preview_image(image, filename)
-        heatmap_url = save_heatmap_image(image, filename)
     except ValueError as exc:
         return json_error(str(exc), status=400)
     except RuntimeError as exc:

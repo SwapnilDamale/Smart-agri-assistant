@@ -1,0 +1,7 @@
+{
+  "model_name": "XGBoost Classifier",
+  "accuracy": 0.995455,
+  "precision_macro": 0.995671,
+  "recall_macro": 0.995455,
+  "f1_macro": 0.995452
+}

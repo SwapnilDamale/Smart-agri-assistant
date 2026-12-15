@@ -1,22 +1,22 @@
 :root {
-  --bg: #f3efe5;
-  --bg-alt: #eef5ea;
-  --surface: rgba(255, 252, 247, 0.84);
-  --surface-strong: rgba(255, 255, 255, 0.94);
-  --ink: #1e2f25;
-  --muted: #627164;
-  --line: rgba(37, 69, 47, 0.12);
-  --line-strong: rgba(37, 69, 47, 0.2);
-  --green: #2d6b41;
-  --green-deep: #18412a;
-  --leaf: #62a167;
-  --soil: #b56d38;
-  --gold: #d9a441;
-  --danger: #b64739;
-  --shadow: 0 30px 70px rgba(31, 47, 36, 0.12);
-  --radius-xl: 30px;
-  --radius-lg: 22px;
-  --radius-md: 16px;
+  --bg: #f4f6f1;
+  --bg-alt: #ebf1e7;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --ink: #132a1e;
+  --muted: #52665a;
+  --line: rgba(19, 42, 30, 0.1);
+  --line-strong: rgba(19, 42, 30, 0.18);
+  --green: #1f7a4c;
+  --green-deep: #123b26;
+  --leaf: #38a169;
+  --soil: #b45309;
+  --gold: #d97706;
+  --danger: #c53030;
+  --shadow: 0 12px 32px rgba(18, 42, 29, 0.06);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
 }
 
 * {
@@ -31,20 +31,24 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  background:
-    linear-gradient(180deg, rgba(250, 247, 241, 0.98), rgba(235, 243, 233, 0.94)),
-    linear-gradient(120deg, #f8f3e8, #edf4ec);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  background: var(--bg);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   position: relative;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: "Fraunces", serif;
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
   letter-spacing: -0.02em;
+}
+
+.hero-panel h1,
+.compact-hero h1 {
+  color: #ffffff;
 }
 
 a {
@@ -95,10 +99,10 @@ a {
 }
 
 .app-navbar {
-  padding: 14px 18px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(24, 65, 42, 0.95), rgba(45, 107, 65, 0.88));
-  box-shadow: var(--shadow);
+  padding: 12px 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #123b26, #1b5738);
+  box-shadow: 0 12px 28px rgba(18, 59, 38, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -158,18 +162,37 @@ a {
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(14px);
   border-radius: var(--radius-xl);
   position: relative;
   overflow: hidden;
 }
 
-.glass-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), transparent 28%);
-  pointer-events: none;
+.site-footer {
+  padding: 20px 12px 32px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.btn-success {
+  background-color: var(--green);
+  border-color: var(--green);
+  font-weight: 600;
+}
+
+.btn-success:hover {
+  background-color: var(--green-deep);
+  border-color: var(--green-deep);
 }
 
 .hero-panel,
@@ -289,6 +312,12 @@ a {
   border-radius: 18px;
   background: var(--surface-strong);
   border: 1px solid var(--line);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.metric-grid-home article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(18, 37, 26, 0.06);
 }
 
 .metric-grid-home span {
@@ -429,9 +458,11 @@ a {
   display: block;
 }
 
-.sticky-panel {
-  position: sticky;
-  top: 24px;
+@media (min-width: 1200px) {
+  .sticky-panel {
+    position: sticky;
+    top: 24px;
+  }
 }
 
 .field-label {
@@ -578,6 +609,27 @@ a {
 
 .stat-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 249, 243, 0.92));
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(18, 37, 26, 0.06);
+}
+
+.stat-card.span-full {
+  grid-column: 1 / -1;
+}
+
+.treatment-card {
+  border-left: 4px solid var(--green);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(238, 247, 236, 0.92));
+}
+
+.treatment-copy {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
 }
 
 .stat-card span {
@@ -602,6 +654,17 @@ a {
   background: rgba(45, 107, 65, 0.1);
   color: var(--green);
   font-weight: 700;
+  width: fit-content;
+}
+
+.result-chip.is-diseased {
+  background: rgba(196, 86, 46, 0.12);
+  color: #a8421f;
+}
+
+.result-chip.is-healthy {
+  background: rgba(45, 107, 65, 0.12);
+  color: var(--green);
 }
 
 .confidence-stack {

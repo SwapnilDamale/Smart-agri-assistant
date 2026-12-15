@@ -211,13 +211,23 @@ function renderDiseaseResult(panel, data) {
     label: `${item.crop_name} - ${item.disease_name}`,
   }));
 
+  const severityText =
+    data.severity_pct !== undefined && data.severity_pct !== null && !data.is_healthy
+      ? `${Number(data.severity_pct).toFixed(0)}% leaf area`
+      : data.is_healthy
+        ? "0% (Healthy)"
+        : "--";
+
   panel.innerHTML = `
     <div class="panel-heading">
       <span class="section-kicker">Diagnosis output</span>
       <h2>${escapeHtml(data.disease_name)}</h2>
     </div>
     <div class="result-layout">
-      <div class="result-chip"><i class="bi bi-clipboard2-pulse"></i> ${data.is_healthy ? "Healthy leaf detected" : "Disease symptoms detected"}</div>
+      <div class="result-chip ${data.is_healthy ? "is-healthy" : "is-diseased"}">
+        <i class="bi ${data.is_healthy ? "bi-check-circle-fill" : "bi-clipboard2-pulse"}"></i>
+        ${data.is_healthy ? "Healthy leaf detected" : "Disease symptoms detected"}
+      </div>
       ${data.review_required ? `<div class="inline-note">${escapeHtml(data.review_reason || "Manual review is recommended for this prediction.")}</div>` : ""}
       <div class="result-stat-grid">
         <article class="stat-card">
@@ -229,9 +239,13 @@ function renderDiseaseResult(panel, data) {
           <strong>${(Number(data.disease_confidence) * 100).toFixed(2)}%</strong>
         </article>
         <article class="stat-card">
-          <span>Treatment</span>
-          <strong>${escapeHtml(data.suggested_treatment)}</strong>
+          <span>Affected area</span>
+          <strong>${severityText}</strong>
         </article>
+      </div>
+      <div class="result-card-lite treatment-card">
+        <h3 class="mb-2"><i class="bi bi-capsule me-2 text-success"></i>Suggested treatment</h3>
+        <p class="mb-0 treatment-copy">${escapeHtml(data.suggested_treatment)}</p>
       </div>
       <div class="result-media-grid">
         <article class="result-media-card">

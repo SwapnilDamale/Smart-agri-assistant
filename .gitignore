@@ -71,7 +71,7 @@ data/external/
 
 # Reports
 reports/*.json
-reports/metrics.json
+!reports/metrics.json
 !reports/.gitkeep
 
 # Logs and temporary files
@@ -79,6 +79,7 @@ reports/metrics.json
 logs/
 tmp/
 temp/
+scratch/
 *.tmp
 
 # Generated app outputs

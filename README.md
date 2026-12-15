@@ -16,7 +16,7 @@ Smart Agri Assistant is a research-driven Flask application for Indian agricultu
 - Flask
 - Scikit-learn, XGBoost, TensorFlow / Keras
 - Pandas, NumPy
-- SHAP / LIME (explainability)
+- GradCam
 - HTML, CSS, JavaScript
 
 ## Repository structure
